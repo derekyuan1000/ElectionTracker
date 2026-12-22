@@ -14,6 +14,7 @@ import { Route as ElectionsRouteImport } from './routes/elections'
 import { Route as PoliticalPartiesRouteImport } from './routes/political-parties'
 import { Route as PollsRouteImport } from './routes/polls'
 import { Route as ProjectionRouteImport } from './routes/projection'
+import { Route as ApiProjectionRouteImport } from './routes/api/projection'
 import { Route as PoliticalPartiesIndexRouteImport } from './routes/political-parties.index'
 import { Route as PoliticalPartiesPartyRouteImport } from './routes/political-parties.$party'
 
@@ -42,6 +43,11 @@ const ProjectionRoute = ProjectionRouteImport.update({
   path: '/projection',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiProjectionRoute = ApiProjectionRouteImport.update({
+  id: '/api/projection',
+  path: '/api/projection',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PoliticalPartiesIndexRoute = PoliticalPartiesIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/political-parties': typeof PoliticalPartiesRouteWithChildren
   '/polls': typeof PollsRoute
   '/projection': typeof ProjectionRoute
+  '/api/projection': typeof ApiProjectionRoute
   '/political-parties/$party': typeof PoliticalPartiesPartyRoute
   '/political-parties/': typeof PoliticalPartiesIndexRoute
 }
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/elections': typeof ElectionsRoute
   '/polls': typeof PollsRoute
   '/projection': typeof ProjectionRoute
+  '/api/projection': typeof ApiProjectionRoute
   '/political-parties/$party': typeof PoliticalPartiesPartyRoute
   '/political-parties': typeof PoliticalPartiesIndexRoute
 }
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/political-parties': typeof PoliticalPartiesRouteWithChildren
   '/polls': typeof PollsRoute
   '/projection': typeof ProjectionRoute
+  '/api/projection': typeof ApiProjectionRoute
   '/political-parties/$party': typeof PoliticalPartiesPartyRoute
   '/political-parties/': typeof PoliticalPartiesIndexRoute
 }
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/political-parties'
     | '/polls'
     | '/projection'
+    | '/api/projection'
     | '/political-parties/$party'
     | '/political-parties/'
   fileRoutesByTo: FileRoutesByTo
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/elections'
     | '/polls'
     | '/projection'
+    | '/api/projection'
     | '/political-parties/$party'
     | '/political-parties'
   id:
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/political-parties'
     | '/polls'
     | '/projection'
+    | '/api/projection'
     | '/political-parties/$party'
     | '/political-parties/'
   fileRoutesById: FileRoutesById
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   PoliticalPartiesRoute: typeof PoliticalPartiesRouteWithChildren
   PollsRoute: typeof PollsRoute
   ProjectionRoute: typeof ProjectionRoute
+  ApiProjectionRoute: typeof ApiProjectionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -154,6 +167,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/projection': {
+      id: '/api/projection'
+      path: '/api/projection'
+      fullPath: '/api/projection'
+      preLoaderRoute: typeof ApiProjectionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/political-parties/': {
       id: '/political-parties/'
       path: '/'
@@ -190,6 +210,7 @@ const rootRouteChildren: RootRouteChildren = {
   PoliticalPartiesRoute: PoliticalPartiesRouteWithChildren,
   PollsRoute: PollsRoute,
   ProjectionRoute: ProjectionRoute,
+  ApiProjectionRoute: ApiProjectionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
