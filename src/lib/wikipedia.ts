@@ -160,7 +160,13 @@ export type WikiPollResult = {
   fetchedAt: string;
 };
 
-export async function fetchWikipolls(): Promise<WikiPollResult> {
+const parseInBrowser = (html: string) => new DOMParser().parseFromString(html, "text/html");
+
+/** `parse` lets the server pass its own HTML parser, since DOMParser only exists in browsers. */
+export async function fetchWikipolls(
+  parse: (html: string) => Document = parseInBrowser,
+  init?: RequestInit,
+): Promise<WikiPollResult> {
   const endpoint =
     "https://en.wikipedia.org/w/api.php" +
     "?action=parse" +
@@ -169,14 +175,14 @@ export async function fetchWikipolls(): Promise<WikiPollResult> {
     "&format=json" +
     "&origin=*";
 
-  const res = await fetch(endpoint);
+  const res = await fetch(endpoint, init);
   if (!res.ok) throw new Error(`Wikipedia fetch failed: ${res.status}`);
 
   const json = (await res.json()) as { parse?: { text?: { "*"?: string } } };
   const html = json?.parse?.text?.["*"];
   if (!html) throw new Error("No HTML in Wikipedia response");
 
-  const doc = new DOMParser().parseFromString(html, "text/html");
+  const doc = parse(html);
   const polls: Poll[] = [];
   const instituteMap = new Map<string, Institute>();
   let pollIdx = 0;
