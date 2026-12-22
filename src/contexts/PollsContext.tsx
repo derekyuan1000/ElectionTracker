@@ -29,7 +29,7 @@ const PollsContext = createContext<PollsContextValue>({
 export function PollsProvider({ children }: { children: ReactNode }) {
   const query = useQuery({
     queryKey: ["wiki-polls"],
-    queryFn: fetchWikipolls,
+    queryFn: () => fetchWikipolls(),
     staleTime: 5 * 60 * 1000,
     // Keep the page live: re-pull Wikipedia every 5 minutes and on tab focus.
     refetchInterval: 5 * 60 * 1000,
